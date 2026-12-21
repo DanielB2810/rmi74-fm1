@@ -1,0 +1,132 @@
+# run: make test
+wait 2600
+# factory slot 1
+expect slot 0
+expect sync 1
+expect flanger 1
+expect arp 0
+midi 90 3C 64
+wait 100
+expect note 60
+midi 90 48 64
+wait 20
+expect note 72
+midi 80 48 00
+wait 20
+expect note 60
+midi 80 3C 00
+wait 50
+expect note -1
+# pages: SELECT to the filter envelope and back to amp attack
+turn SELECT 5
+wait 50
+expect page 5
+turn K1 3
+wait 50
+expect attack 9
+expect dirty 1
+shot env.png
+turn SELECT -5
+wait 50
+expect page 0
+# slot 2: bubble arp, held
+turn PRESET 1
+wait 100
+expect slot 1
+expect arp 1
+expect hold 1
+expect split 1
+expect dirty 0
+# keys 0,2,4 (below the split, C4) make the chord
+key 0 down
+key 2 down
+key 4 down
+wait 100
+expect chord 3
+key 0 up
+key 2 up
+key 4 up
+wait 600
+expect chord 3
+expect steps >3
+# split: a key above C4 plays generator 2 while the arpeggio runs on
+key 12 down
+wait 100
+expect noteb 65
+expect chord 3
+key 12 up
+wait 50
+expect noteb -1
+# hold off: the chord goes
+tap SEQ
+wait 100
+expect hold 0
+expect chord 0
+expect note -1
+# MIDI clock: 12 ticks a step at this rate (triplets at 92: 8 ticks)
+key 0 down
+wait 50
+midi FA
+clock 48 20
+expect external 1
+expect steps >6
+midi FC
+wait 100
+expect note -1
+key 0 up
+wait 800
+expect external 0
+# arp off: keys play directly again
+tap ARP
+wait 50
+expect arp 0
+key 0 down
+wait 50
+expect note 53
+key 0 up
+wait 50
+# save to slot 5
+turn PRESET 1
+wait 100
+expect slot 2
+turn ALGO 2
+wait 50
+tap SAVE
+wait 30
+turn PRESET 2
+wait 30
+tap SAVE
+wait 200
+expect slot 4
+expect dirty 0
+reboot
+wait 2600
+expect slot 4
+expect cutoff 61
+turn PRESET -1
+wait 100
+expect slot 3
+shot organ.png
+tap HOME
+wait 100
+expect flpage 1
+turn K4 1
+wait 50
+expect still 1
+tap PLAY
+wait 50
+expect flanger 1
+shot flanger.png
+tap HOME
+wait 100
+expect flpage 0
+tap REC
+wait 100
+expect sync 1
+shot panel.png
+wav lead.wav
+midi 90 3C 64
+wait 1000
+midi 80 3C 00
+wait 200
+wavstop
