@@ -3,6 +3,6 @@
   "author": "DanielB",
   "kinds": ["synth"],
   "image": "docs/rmi74.jpg",
-
-  "color": "#C8CCD0"
+  "color": "#C8CCD0",
+  "verify": "hub-b6cf11f1"
 }
