@@ -2,6 +2,6 @@
   "what": "A monophonic harmonic synth inspired by 1974: two digital generators with 16 harmonics and five presets each, in crunchy 8 or 10 bit.",
   "author": "DanielB,
   "kinds": ["synth"],
-  "image": "docs/screen.png",
+  "image": "docs/rmi74.jpg",
   "color": "#C8CCD0"
 }
