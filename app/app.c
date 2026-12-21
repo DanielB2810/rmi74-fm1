@@ -4,7 +4,7 @@
 #include "rmi_arp.h"
 #include "rmi_ui.c"
 
-#define SET_MAGIC  0x524D4933u           /* "RMI3" */
+#define SET_MAGIC  0x524D4934u           /* "RMI4" */
 #define SPLASH_MS  2000u
 #define POPUP_MS   900u
 #define EVQ        64u
@@ -207,7 +207,7 @@ void app_splash(void)
 
 /* ------------------------------------------------------------------------ UI --- */
 static const char *const PRESET_NAME[RMI_NPRESET] = {"CLARINET", "FLUTE", "HORN", "REED", "PULSE"};
-static const uint8_t PB[RMI_NPRESET] = {B_FX, B_SEL, B_ENV, B_LFO, B_EDIT};
+static const uint8_t PB[RMI_NPRESET] = {B_REC, B_SEL, B_ENV, B_LFO, B_EDIT};
 
 static void copy(char *d, const char *s)
 {
@@ -309,18 +309,15 @@ static void buttons_in(void)
             ui.dest = bank.slot;
         }
     }
-    if (down >> B_HOME & 1u) {
-        if (ui.saving)
-            ui.saving = 0;               /* cancel */
-        else
-            ui.flanger_page ^= 1u;
+    if (down >> B_FX & 1u) {             /* the effects page, and back */
+        ui.saving = 0;
+        ui.flanger_page ^= 1u;
         ui.popup_until = 0;
     }
-    if (down >> B_REC & 1u) {
-        rmi_load_oxygene4_solo_patch(&edit);
-        post(EV_RESET, 0);
-        changed();
-        app_say("OXY4", "SOLO LEAD");
+    if (down >> B_HOME & 1u) {
+        ui.saving = 0;                   /* cancel a save, or leave the effects page */
+        ui.flanger_page = 0;
+        ui.popup_until = 0;
     }
     if (down >> B_ARP & 1u)
         step_param(P_ARP, edit.arp_on ? -1 : 1);
@@ -407,6 +404,8 @@ static void input(void)
     }
     if (edit.flanger.enabled)
         lit |= 1u << B_PLAY;
+    if (ui.flanger_page)
+        lit |= 1u << B_FX;
     if (edit.arp_on)
         lit |= 1u << B_ARP;
     if (edit.hold)

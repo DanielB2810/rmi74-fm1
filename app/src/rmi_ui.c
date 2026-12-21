@@ -1,5 +1,5 @@
 /* SPDX-License-Identifier: MPL-2.0 */
-/* The panel (three zones) and the "COMET FLANGER" page. */
+/* The panel (three zones) and the "MISTRESS FLANGER" page. */
 #include "rmi_ui.h"
 
 #define UI_NIGHT RGB(18, 16, 44)
@@ -53,7 +53,7 @@ void rmi_ui_draw_mistress_curve(const rmi_mistress_params_t *p)
     uint32_t d = rmi_mistress_delay_q16() >> 8;          /* samples * 256 */
     int32_t x, last = 0;
     cv_begin(240, 56, UI_NIGHT);
-    cv_text(8, 2, &FONT_B, "COMET FLANGER", UI_CREAM);
+    cv_text(8, 2, &FONT_B, "MISTRESS FLANGER", UI_CREAM);
     cv_text(196, 4, &FONT_XS, p->enabled ? "ON" : "OFF", p->enabled ? UI_CORAL : UI_MUTED);
     for (x = 0; x < 224; x++) {
         /* cycles = f * delay, f = x * 5512 / 224 Hz; 16 bit fraction */

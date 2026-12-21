@@ -2,8 +2,8 @@
 wait 2600
 # factory slot 1
 expect slot 0
-expect sync 1
-expect flanger 1
+expect sync 0
+expect flanger 0
 expect arp 0
 midi 90 3C 64
 wait 100
@@ -23,13 +23,13 @@ wait 50
 expect page 5
 turn K1 3
 wait 50
-expect attack 9
+expect attack 17
 expect dirty 1
 shot env.png
 turn SELECT -5
 wait 50
 expect page 0
-# slot 2: bubble arp, held
+# slot 2: arpeggio, held
 turn PRESET 1
 wait 100
 expect slot 1
@@ -102,12 +102,12 @@ expect dirty 0
 reboot
 wait 2600
 expect slot 4
-expect cutoff 61
+expect cutoff 64
 turn PRESET -1
 wait 100
 expect slot 3
 shot organ.png
-tap HOME
+tap FX
 wait 100
 expect flpage 1
 turn K4 1
@@ -116,13 +116,20 @@ expect still 1
 tap PLAY
 wait 50
 expect flanger 1
+tap FX
+wait 100
+expect flpage 0
+tap FX
+wait 100
+expect flpage 1
 shot flanger.png
 tap HOME
 wait 100
 expect flpage 0
+# REC is the Clarinet switch: organ has none on, then Clarinet
 tap REC
 wait 100
-expect sync 1
+expect presets1 1
 shot panel.png
 wav lead.wav
 midi 90 3C 64

@@ -25,12 +25,12 @@ voice for the arpeggiator (generator 1) and one for the keys (generator 2). Audi
 | PRESET | load slot 1 to 8 (unsaved changes are lost; `*` marks them) |
 | SAVE, PRESET, SAVE | store in the chosen slot; HOME cancels |
 | GLO | edit generator 1 or 2 |
-| FX / SEL / ENV / LFO / EDIT | Clarinet / Flute / Horn / Reed / Pulse on or off |
+| REC / SEL / ENV / LFO / EDIT | Clarinet / Flute / Horn / Reed / Pulse on or off |
 | ARP | arpeggiator on/off |
 | SEQ | Hold (latch) on/off |
 | PLAY | flanger on/off |
-| REC | put the factory OXY4 SOLO LEAD in the edit buffer |
-| HOME | flanger page and back |
+| FX | effects page (MISTRESS FLANGER) and back |
+| HOME | back to the panel, cancel a save |
 | OCT- / OCT+ | octave |
 
 ### Panel pages
@@ -51,7 +51,7 @@ voice for the arpeggiator (generator 1) and one for the keys (generator 2). Audi
 
 Sync, FM and AM link the two generators, so they are off while the split is active. Both voices share the filter.
 
-**Flanger page:** K1 speed, K2 depth, K3 edge (feedback), K4 sweep or still, PLAY on/bypass.
+**Effects page (FX button):** K1 speed, K2 depth, K3 edge (feedback), K4 sweep or still, PLAY on/bypass.
 
 ## Arpeggiator and split
 
@@ -66,16 +66,18 @@ Sync, FM and AM link the two generators, so they are off while the split is acti
 
 | Slot | Factory sound |
 |---|---|
-| 1 | OXY4 SOLO LEAD |
-| 2 | BUBBLE ARP (arpeggiator and Hold on) |
-| 3 | HOLLOW BRASS |
-| 4 | 1974 ORGAN |
-| 5 to 8 | start sound |
+| 1 | LEAD |
+| 2 | ARPEGGIO (arpeggiator and Hold on) |
+| 3 | BRASS |
+| 4 | ORGAN |
+| 5 | FLUTE |
+| 6 | CLARINET |
+| 7 | BASS |
+| 8 | STRINGS |
 
-The factory sounds are new designs for this firmware, not original RMI settings. A patch holds the whole sound,
-the arpeggiator and the flanger. Slots are written to flash only by SAVE (the sound stops for a moment).
-fm1-base handles both flash chips found in the FM-1 (JEDEC 856014 and B36014).
-Settings saved by an earlier build of this firmware are replaced by the factory sounds.
+A patch holds the whole sound, the arpeggiator and the flanger (off in the factory sounds). Slots are written to
+flash only by SAVE (the sound stops for a moment). fm1-base handles both flash chips found in the FM-1 (JEDEC
+856014 and B36014). Settings saved by an earlier build of this firmware are replaced by the factory sounds.
 
 ## MIDI
 

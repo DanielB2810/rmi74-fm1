@@ -1,5 +1,5 @@
 /* SPDX-License-Identifier: MPL-2.0 */
-/* BBD-style flanger, mono, fixed point, 44.1 kHz. Shown on the FM-1 as "COMET FLANGER". */
+/* BBD-style flanger, mono, fixed point, 44.1 kHz. Shown on the FM-1 as "MISTRESS FLANGER". */
 #pragma once
 #include <stdint.h>
 #include <stdbool.h>

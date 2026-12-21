@@ -56,5 +56,4 @@ int rmi_get(const rmi_patch_t *p, int id);
 int rmi_step(rmi_patch_t *p, int id, int detents);   /* 1 if the value changed */
 int rmi_patch_valid(const rmi_patch_t *p);
 void rmi_init_patch(rmi_patch_t *p);
-void rmi_load_oxygene4_solo_patch(rmi_patch_t *p);
 void rmi_factory_patch(rmi_patch_t *p, int slot);    /* 0..7 */

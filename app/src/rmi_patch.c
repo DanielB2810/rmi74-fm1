@@ -20,7 +20,7 @@ const rmi_param_t RMI_PARAM[P_COUNT] = {
 };
 
 const char *const RMI_SLOT_NAME[RMI_SLOTS] = {
-    "OXY4 SOLO LEAD", "BUBBLE ARP", "HOLLOW BRASS", "1974 ORGAN", "USER 5", "USER 6", "USER 7", "USER 8"};
+    "LEAD", "ARPEGGIO", "BRASS", "ORGAN", "FLUTE", "CLARINET", "BASS", "STRINGS"};
 
 static int8_t *field(const rmi_patch_t *p, int id) { return (int8_t *)((uintptr_t)p + RMI_PARAM[id].off); }
 
@@ -91,82 +91,52 @@ void rmi_init_patch(rmi_patch_t *p)
     p->flanger.color = 70;
 }
 
-void rmi_load_oxygene4_solo_patch(rmi_patch_t *p)
-{
-    static const uint8_t H1[RMI_NHARM] = {3, 2, 0, 0, 0, 5, 6, 7, 8, 8, 7, 7, 6, 5, 4, 0};
-    int h;
-    rmi_init_patch(p);
-    for (h = 0; h < RMI_NHARM; h++)
-        p->gen[0].harm[h] = H1[h];
-    p->gen[0].presets = 1u << RMI_REED | 1u << RMI_PULSE;
-    p->gen[1].presets = 1u << RMI_REED | 1u << RMI_PULSE;
-    p->gen[1].level = 6;
-    p->bits = 10;
-    p->semi2 = 12;
-    p->cents2 = 5;
-    p->sync = 1;
-    p->fm = 14;
-    p->fm_env = 40;
-    p->pitch_env = 7;
-    p->bite = 35;                        /* 75 ms */
-    p->glide = 40;
-    p->cutoff = 78;
-    p->reso = 92;
-    p->filt_env = 40;
-    p->aa = 0;
-    p->ar = 62;
-    p->fa = 0;
-    p->fd = 60;
-    p->fs = 45;
-    p->vib = 18;
-    p->flanger.enabled = true;
-    p->flanger.rate = 18;
-    p->flanger.range = 92;
-    p->flanger.color = 78;
-}
-
+/* plain everyday sounds: a generator pair, a filter and an envelope each; the flanger starts off */
 void rmi_factory_patch(rmi_patch_t *p, int slot)
 {
     rmi_init_patch(p);
     switch (slot) {
-    case 0:
-        rmi_load_oxygene4_solo_patch(p);
+    case 0:                              /* lead */
+        p->gen[0].presets = 1u << RMI_REED;
+        p->gen[1].presets = 1u << RMI_PULSE;
+        p->gen[1].level = 4;
+        p->bits = 10;
+        p->cents2 = 6;
+        p->glide = 30;
+        p->cutoff = 90;
+        p->reso = 35;
+        p->filt_env = 20;
+        p->vib = 16;
         break;
-    case 1:                              /* bubble arp: short, resonant, random noise steps */
+    case 1:                              /* arpeggio: short notes, held */
         p->gen[0].presets = 1u << RMI_PULSE;
-        p->gen[1].presets = 1u << RMI_FLUTE;
-        p->gen[1].level = 8;
-        p->cutoff = 55;
-        p->reso = 100;
-        p->filt_env = 55;
+        p->gen[1].level = 6;
+        p->cutoff = 62;
+        p->reso = 70;
+        p->filt_env = 50;
         p->ad = 50;
         p->as = 0;
-        p->ar = 48;
-        p->fd = 40;
+        p->fd = 45;
         p->fs = 0;
-        p->nmod = 25;
         p->arp_on = 1;
-        p->arp_rate = 92;
+        p->arp_rate = 90;
         p->hold = 1;
-        p->flanger.enabled = true;
-        p->flanger.rate = 22;
         break;
-    case 2:                              /* hollow brass: odd harmonics over horn, slow filter */
+    case 2:                              /* brass */
         p->gen[0].presets = 1u << RMI_HORN;
-        p->gen[1].presets = 1u << RMI_CLARINET;
-        p->gen[1].level = 7;
+        p->gen[1].presets = 1u << RMI_HORN;
+        p->gen[1].level = 6;
         p->cents2 = 7;
         p->bits = 10;
-        p->cutoff = 55;
-        p->reso = 30;
+        p->cutoff = 58;
+        p->reso = 25;
         p->filt_env = 55;
-        p->aa = 45;
-        p->fa = 58;
-        p->fs = 85;
-        p->ar = 55;
-        p->vib = 12;
+        p->aa = 40;
+        p->fa = 52;
+        p->fs = 80;
+        p->vib = 10;
         break;
-    case 3:                              /* organ: drawbar-like harmonics, instant on and off */
+    case 3:                              /* organ */
         p->gen[0].presets = 0;
         p->gen[0].harm[0] = 8;
         p->gen[0].harm[1] = 7;
@@ -174,14 +144,49 @@ void rmi_factory_patch(rmi_patch_t *p, int slot)
         p->gen[0].harm[3] = 5;
         p->gen[0].harm[5] = 4;
         p->gen[0].harm[7] = 3;
-        p->gen[1].presets = 1u << RMI_FLUTE;
         p->semi2 = 12;
-        p->cents2 = 3;
         p->legato = 0;
         p->cutoff = 118;
         p->aa = 4;
         p->ar = 20;
-        p->trem = 18;
+        break;
+    case 4:                              /* flute */
+        p->gen[0].presets = 1u << RMI_FLUTE;
+        p->gen[1].level = 0;
+        p->bits = 10;
+        p->aa = 35;
+        p->cutoff = 100;
+        p->vib = 20;
+        break;
+    case 5:                              /* clarinet */
+        p->gen[1].level = 0;
+        p->bits = 10;
+        p->aa = 22;
+        p->cutoff = 95;
+        break;
+    case 6:                              /* bass: generator 2 an octave down */
+        p->gen[0].presets = 1u << RMI_HORN;
+        p->gen[1].presets = 1u << RMI_PULSE;
+        p->gen[1].level = 5;
+        p->semi2 = -12;
+        p->cutoff = 52;
+        p->reso = 40;
+        p->filt_env = 40;
+        p->fd = 48;
+        p->fs = 20;
+        p->ar = 30;
+        break;
+    case 7:                              /* strings */
+        p->gen[0].presets = 1u << RMI_REED;
+        p->gen[1].presets = 1u << RMI_REED;
+        p->gen[1].level = 8;
+        p->semi2 = 12;
+        p->cents2 = 9;
+        p->bits = 10;
+        p->aa = 68;
+        p->ar = 75;
+        p->cutoff = 80;
+        p->vib = 14;
         break;
     default:
         break;
